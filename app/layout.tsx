@@ -23,6 +23,11 @@ export const metadata: Metadata = {
     icon: '/images/yaylo-logo.png',
     apple: '/images/yaylo-logo.png',
   },
+  verification: {
+    other: {
+      'facebook-domain-verification': 'm6idwhu0ikdd6j942utufauc48c105',
+    },
+  },
 }
 
 export const viewport: Viewport = {

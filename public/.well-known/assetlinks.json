@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.orbitappstechnologies.yaylo_app",
+      "sha256_cert_fingerprints": [
+        "DE:42:DB:39:45:BB:42:AE:F2:A1:7B:90:3A:7F:33:57:7C:98:F0:56:18:7F:8D:C0:31:83:07:38:C8:23:5A:17"
+      ]
+    }
+  }
+]
