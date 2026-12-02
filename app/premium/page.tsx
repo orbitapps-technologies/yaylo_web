@@ -10,6 +10,7 @@ export default async function PremiumFallbackPage({
     <InstallFallback
       title="Yaylo Plus"
       subtitle="Install Yaylo on Google Play to unlock Yaylo Plus features."
+      destination="premium"
       searchParams={params}
     />
   )

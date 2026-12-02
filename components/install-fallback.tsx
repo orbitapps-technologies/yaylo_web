@@ -4,17 +4,26 @@ const PLAY_STORE_BASE =
   'https://play.google.com/store/apps/details?id=com.orbitappstechnologies.yaylo_app'
 
 const ALLOWED_CAMPAIGN_KEYS = ['utm_source', 'utm_medium', 'utm_campaign'] as const
+const ALLOWED_DESTINATIONS = new Set(['home', 'premium', 'settings'])
 
 function buildPlayStoreUrl(
+  destination?: string,
   searchParams?: Record<string, string | string[] | undefined>,
 ): string {
-  if (!searchParams) return PLAY_STORE_BASE
   const refParts: string[] = []
-  for (const key of ALLOWED_CAMPAIGN_KEYS) {
-    const raw = searchParams[key]
-    const val = Array.isArray(raw) ? raw[0] : raw
-    if (val && /^[a-zA-Z0-9._-]{1,64}$/.test(val)) {
-      refParts.push(`${key}=${val}`)
+  const rawDest =
+    destination ??
+    (searchParams && (Array.isArray(searchParams.dest) ? searchParams.dest[0] : searchParams.dest))
+  if (rawDest && ALLOWED_DESTINATIONS.has(rawDest)) {
+    refParts.push(`dest=${rawDest}`)
+  }
+  if (searchParams) {
+    for (const key of ALLOWED_CAMPAIGN_KEYS) {
+      const raw = searchParams[key]
+      const val = Array.isArray(raw) ? raw[0] : raw
+      if (val && /^[a-zA-Z0-9._-]{1,64}$/.test(val)) {
+        refParts.push(`${key}=${val}`)
+      }
     }
   }
   if (refParts.length === 0) return PLAY_STORE_BASE
@@ -24,13 +33,15 @@ function buildPlayStoreUrl(
 export function InstallFallback({
   title = 'Get Yaylo on Android',
   subtitle = 'Install the official Yaylo app from Google Play to continue.',
+  destination,
   searchParams,
 }: {
   title?: string
   subtitle?: string
+  destination?: 'home' | 'premium' | 'settings'
   searchParams?: Record<string, string | string[] | undefined>
 }) {
-  const playUrl = buildPlayStoreUrl(searchParams)
+  const playUrl = buildPlayStoreUrl(destination, searchParams)
 
   return (
     <main className="flex min-h-[75vh] items-center justify-center px-4 py-16 sm:px-6">
