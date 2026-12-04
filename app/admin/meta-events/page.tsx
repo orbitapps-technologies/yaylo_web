@@ -7,6 +7,7 @@ import { AdminShell } from '@/components/admin-shell'
 interface MetaMonitorSummary {
   total_count: number
   http_accepted: number
+  sdk_dispatched?: number
   telemetry_only: number
   retrying: number
   failed: number
@@ -18,11 +19,11 @@ interface MetaMonitorSummary {
 interface MetaMonitorEvent {
   event_id: string
   event_name: string
-  source: 'CAPI' | 'FIRST_PARTY'
+  source: 'CAPI' | 'SDK' | 'FIRST_PARTY'
   original_event_at: string
   dispatched_at: string
   api_response_at: string | null
-  status: 'http_accepted' | 'telemetry_only' | 'retrying' | 'failed' | 'blocked'
+  status: 'http_accepted' | 'dispatched' | 'telemetry_only' | 'retrying' | 'failed' | 'blocked'
   http_status: number | null
   retry_count: number
   amount: number | null
@@ -138,6 +139,7 @@ export default function MetaEventMonitorPage() {
     setSummary({
       total_count: filtered.length,
       http_accepted: filtered.filter((e) => e.status === 'http_accepted').length,
+      sdk_dispatched: filtered.filter((e) => e.source === 'SDK' && e.status === 'dispatched').length,
       telemetry_only: filtered.filter((e) => e.status === 'telemetry_only').length,
       retrying: filtered.filter((e) => e.status === 'retrying').length,
       failed: filtered.filter((e) => e.status === 'failed').length,
@@ -269,8 +271,10 @@ export default function MetaEventMonitorPage() {
                 <p className="mt-1 font-heading text-2xl font-bold">{summary.http_accepted}</p>
               </div>
               <div className="rounded-xl border border-border bg-card/60 p-4">
-                <p className="text-xs text-muted-foreground">First-Party Telemetry</p>
-                <p className="mt-1 font-heading text-2xl font-bold">{summary.telemetry_only}</p>
+                <p className="text-xs text-muted-foreground">SDK Dispatched / 1P Telemetry</p>
+                <p className="mt-1 font-heading text-2xl font-bold">
+                  {summary.sdk_dispatched ?? 0} / {summary.telemetry_only}
+                </p>
               </div>
               <div className="rounded-xl border border-border bg-card/60 p-4">
                 <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -304,6 +308,7 @@ export default function MetaEventMonitorPage() {
             >
               <option value="">All Sources</option>
               <option value="CAPI">CAPI</option>
+              <option value="SDK">SDK</option>
               <option value="FIRST_PARTY">FIRST_PARTY</option>
             </select>
             <select
@@ -329,6 +334,7 @@ export default function MetaEventMonitorPage() {
             >
               <option value="">All Statuses</option>
               <option value="http_accepted">http_accepted</option>
+              <option value="dispatched">dispatched</option>
               <option value="telemetry_only">telemetry_only</option>
               <option value="retrying">retrying</option>
               <option value="blocked">blocked</option>
