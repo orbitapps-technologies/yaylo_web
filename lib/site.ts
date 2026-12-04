@@ -4,7 +4,7 @@ export const site = {
   company: 'OrbitApps Technologies LLP',
   location: 'Koramangala, Bengaluru, Karnataka, India',
   email: 'lookzonsupport@gmail.com',
-  playStoreUrl: 'https://play.google.com/store/search?q=Yaylo&c=apps',
+  playStoreUrl: 'https://play.google.com/store/apps/details?id=com.orbitappstechnologies.yaylo_app',
   lastUpdated: 'October 17, 2026',
 }
 

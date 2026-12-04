@@ -9,6 +9,7 @@ const geist = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
 const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta', weight: ['600', '700', '800'] })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.yaylo.app'),
   title: {
     default: 'Yaylo - Men’s Social App | Discover, Connect, and Chat with Men Nearby',
     template: '%s | Yaylo - Men’s Social App',

@@ -60,13 +60,15 @@ const sections: LegalSection[] = [
         </ul>
         <h3 className="font-semibold text-foreground">c) User-Generated Content (UGC)</h3>
         <ul>
-          <li>Profile photos you upload.</li>
+          <li>Private Album photos you upload (stored privately; Yaylo does not display public user-uploaded photos on Nearby, discovery, or public profile cards).</li>
           <li>Your bio, display name, age, interests, and preferences.</li>
-          <li>Chat messages you send and receive within the App.</li>
+          <li>Private Album access requests, owner approvals/revocations, individual private photos shared in chat, and chat messages.</li>
           <li>Reports and block actions you submit regarding other users.</li>
         </ul>
         <p>
-          Profile metadata, preferences, and chat messages are stored using <strong>Firebase Cloud Firestore</strong>.
+          Profile metadata, preferences, access grants, and chat messages are stored using <strong>Supabase PostgreSQL</strong>, and
+          private album photos and thumbnails are stored in private <strong>Supabase Storage</strong> buckets (<code>private-photos</code>)
+          with short-lived signed URLs.
         </p>
         <h3 className="font-semibold text-foreground">d) Device &amp; Diagnostic Information</h3>
         <ul>
@@ -116,7 +118,7 @@ const sections: LegalSection[] = [
         <li>To create, authenticate, and manage your Yaylo account.</li>
         <li>To show you nearby users on the Match feed using your location.</li>
         <li>To enable real-time messaging and chat between users.</li>
-        <li>To display your profile (photos, bio, preferences) to other users.</li>
+        <li>To display your public profile summary (display name, age, bio, preferences, and approximate distance) to other users; user-uploaded photos remain private in your Private Album unless you explicitly approve an access request or share an individual photo in chat, and you can revoke access at any time.</li>
         <li>To detect, investigate, and prevent fraud, spam, abuse, and violations of our Terms &amp; Conditions.</li>
         <li>To review reports and enforce community moderation.</li>
         <li>To respond to support requests and grievances.</li>
@@ -137,15 +139,15 @@ const sections: LegalSection[] = [
     content: (
       <>
         <p>
-          In-app purchases, subscriptions, and paid digital features in Yaylo are processed exclusively through{' '}
-          <strong>Google Play Billing</strong>. OrbitApps does not collect, process, or store your payment card
-          numbers, bank account details, or UPI credentials.
+          Subscriptions and paid digital features in Yaylo (including the ₹1 trial authorization and ₹990/month
+          recurring subscription) are processed through <strong>Cashfree Payments</strong> using UPI AutoPay. OrbitApps
+          does not collect or store your UPI PIN, bank account credentials, or card numbers.
         </p>
         <p>
-          To deliver purchased features, manage subscription entitlements, prevent fraudulent transactions, and process
-          refunds, we may receive limited billing-related metadata from Google Play Billing, such as purchase tokens,
-          order IDs, subscription status (active, cancelled, expired, or refunded), product identifiers, and transaction
-          timestamps.
+          To deliver purchased features, manage subscription entitlements, issue GST invoices, prevent fraudulent
+          transactions, and process refunds, we receive limited billing metadata from Cashfree, such as subscription
+          IDs, payment IDs, mandate authorization status, subscription status (active, past due, cancelled, expired, or
+          refunded), and transaction timestamps.
         </p>
         <p>
           For details on subscription cancellation and refund eligibility, please review our{' '}
@@ -215,8 +217,10 @@ const sections: LegalSection[] = [
         </p>
         <ul>
           <li>
-            <strong>With other users:</strong> Your profile information (display name, photos, bio, preferences, and
-            approximate distance) is visible to other Yaylo users as part of the App&apos;s core functionality.
+            <strong>With other users:</strong> Your display name, age, bio, preferences, and approximate distance are
+            visible on discovery/profile cards. User-uploaded photos are private by default and are visible only to
+            recipients you explicitly approve for your Private Album or to whom you share an individual photo in chat
+            (and may be revoked at any time).
           </li>
           <li>
             <strong>With service providers &amp; platform partners:</strong> Third-party services listed below that
@@ -242,23 +246,26 @@ const sections: LegalSection[] = [
         </p>
         <ul>
           <li>
-            <strong>Google Play Services &amp; Google Play Billing (Active)</strong> — app distribution, updates, and
-            in-app billing.{' '}
-            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
-              Google Privacy Policy
+            <strong>Supabase (Active)</strong> — PostgreSQL database (profiles, preferences, private album grants, chat
+            messages, subscriptions, invoices) and private Supabase Storage buckets (<code>private-photos</code>, plus
+            legacy <code>profile-photos</code> and <code>chat-media</code>) with Row Level Security and short-lived
+            signed URLs.{' '}
+            <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">
+              Supabase Privacy Policy
             </a>
           </li>
           <li>
-            <strong>Firebase Authentication (Active)</strong> — secure Google Sign-In and account management.{' '}
+            <strong>Firebase Authentication &amp; FCM (Active)</strong> — Google Sign-In authentication and Firebase
+            Cloud Messaging for push notification delivery.{' '}
             <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">
               Firebase Privacy &amp; Security
             </a>
           </li>
           <li>
-            <strong>Firebase Cloud Firestore (Active)</strong> — cloud database storage for profiles, photo metadata,
-            preferences, and chat messages.{' '}
-            <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">
-              Firebase Privacy &amp; Security
+            <strong>Cashfree Payments (Active)</strong> — UPI AutoPay subscription mandates (₹1 trial and ₹990/month
+            recurring billing) and payment verification.{' '}
+            <a href="https://www.cashfree.com/privacypolicy/" target="_blank" rel="noopener noreferrer">
+              Cashfree Privacy Policy
             </a>
           </li>
           <li>
@@ -269,9 +276,8 @@ const sections: LegalSection[] = [
             </a>
           </li>
           <li>
-            <strong>Meta SDK &amp; App Events (Planned / Configurable Advertising Integration)</strong> — app install
-            attribution, campaign measurement, and eligible conversion events for Facebook and Instagram advertising,
-            where enabled and permitted.{' '}
+            <strong>Meta SDK &amp; Conversions API (Configured / Currently Disabled in Production)</strong> — app
+            install attribution and eligible conversion measurement when enabled and permitted.{' '}
             <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">
               Meta Privacy Policy
             </a>
@@ -300,11 +306,11 @@ const sections: LegalSection[] = [
             device-level ad identifiers independently of your account settings.
           </li>
           <li>
-            <strong>Withdrawal of Consent:</strong> Distinct from device-level Advertising ID controls, where processing
-            is based on your consent (such as location access or optional advertising-related processing), you may
-            withdraw that consent at any time by revoking device permissions, deleting your account, or contacting us at{' '}
-            <EmailLink />. Withdrawing consent stops future consent-based processing without affecting the lawfulness of
-            prior processing.
+            <strong>Analytics &amp; Advertising Controls:</strong> In the current version of the App, the in-app Product
+            Analytics and Meta Consent settings are locked ON and cannot be toggled off inside the App (Meta advertising
+            events and Conversions API remain disabled in production). You can revoke device-level permissions (such as
+            location), reset or delete your Android Advertising ID in device settings, or permanently delete your account
+            at any time.
           </li>
           <li>
             <strong>Profile &amp; Account Controls:</strong> You can edit your profile information directly in the App
@@ -320,11 +326,12 @@ const sections: LegalSection[] = [
     content: (
       <>
         <p>
-          Your account, profile, and chat data are stored on Google Firebase cloud infrastructure. All applicable
-          categories of personal data processed in connection with Yaylo—including account identifiers, profile and
-          chat content, diagnostic and billing metadata, website analytics, and, when enabled, advertising and
-          attribution signals—may be stored or processed on servers located outside India by our third-party service
-          providers (including Google, Firebase, Vercel, and, where enabled, Meta).
+          Your account, profile, photo, and chat data are stored on <strong>Supabase</strong> cloud infrastructure
+          (PostgreSQL and private Supabase Storage). All applicable categories of personal data processed in connection
+          with Yaylo—including account identifiers, profile and chat content, diagnostic and billing metadata, website
+          analytics, and, when enabled, advertising and attribution signals—may be stored or processed on servers
+          located outside India by our third-party service providers (including Supabase, Google/Firebase, Cashfree,
+          Vercel, and, where enabled, Meta).
         </p>
         <p>
           Where personal data is transferred across borders, OrbitApps relies on contractual commitments and technical
@@ -340,9 +347,9 @@ const sections: LegalSection[] = [
       <>
         <p>
           We implement appropriate technical and organizational safeguards to protect your information. Data is
-          transmitted over encrypted connections (HTTPS/TLS) and stored on Google Firebase infrastructure, which is
-          encrypted at rest. Access to production data is restricted through Firebase Security Rules and limited to
-          authorized personnel on a need-to-know basis.
+          transmitted over encrypted connections (HTTPS/TLS) and stored on Supabase PostgreSQL and Supabase Storage
+          infrastructure, encrypted at rest. Access to production data and private media is restricted through
+          PostgreSQL Row Level Security (RLS), Storage RLS policies, and short-lived signed URLs.
         </p>
         <p>
           While no method of electronic transmission or storage is 100% secure, we maintain monitoring and review
@@ -364,8 +371,8 @@ const sections: LegalSection[] = [
         </p>
         <ol>
           <li>
-            <strong>Inside the Yaylo app:</strong> Open Yaylo → go to <strong>Profile</strong> → tap{' '}
-            <strong>Delete Account</strong> → confirm.
+            <strong>Inside the Yaylo app:</strong> Open Yaylo → go to <strong>Profile</strong> →{' '}
+            <strong>Settings</strong> → <strong>Account</strong> → <strong>Delete Account</strong> → confirm.
           </li>
           <li>
             <strong>By email:</strong> Send a request from your registered email address to <EmailLink /> with the
@@ -391,7 +398,7 @@ const sections: LegalSection[] = [
             incidents are retained for as long as necessary to prevent repeat violations and protect users.
           </li>
           <li>
-            <strong>Payment &amp; tax records:</strong> Google Play Billing transaction identifiers and order records
+            <strong>Payment &amp; tax records:</strong> Cashfree subscription/payment identifiers and GST invoice records
             are retained for the period required by applicable Indian accounting, tax, refund, and dispute laws.
           </li>
           <li>
@@ -452,7 +459,7 @@ const sections: LegalSection[] = [
           Privacy Policy.
         </li>
         <li>Correct, complete, or update inaccurate or incomplete personal data directly from your profile or by contacting us.</li>
-        <li>Withdraw consent for optional processing (such as location access or advertising-related processing) and request erasure of your account and personal data.</li>
+        <li>Revoke location permission via device settings, reset your Android Advertising ID, and request erasure of your account and personal data.</li>
         <li>Nominate another individual to exercise your rights under the DPDP Act in the event of your death or incapacity.</li>
         <li>Raise a grievance with our Grievance Officer, and escalate unresolved grievances to the Data Protection Board of India where applicable.</li>
       </ul>

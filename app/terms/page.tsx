@@ -137,9 +137,9 @@ const sections: LegalSection[] = [
     title: 'In-App Purchases',
     content: (
       <p>
-        Certain features may be offered as paid in-app purchases or subscriptions processed via Google Play Billing.
-        Refunds and cancellations are governed by our <Link href="/refund">Refund &amp; Cancellation Policy</Link> and
-        Google Play&apos;s policies.
+        Certain features may be offered as paid subscriptions processed through Cashfree Payments via UPI AutoPay
+        (such as the ₹1 trial authorization followed by ₹990/month recurring billing). Refunds and cancellations are
+        governed by our <Link href="/refund">Refund &amp; Cancellation Policy</Link>.
       </p>
     ),
   },

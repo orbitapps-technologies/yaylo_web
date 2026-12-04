@@ -14,10 +14,10 @@ const sections: LegalSection[] = [
     title: 'Scope',
     content: (
       <p>
-        This Refund &amp; Cancellation Policy applies to all in-app purchases, subscriptions, and paid digital features
-        offered by <strong>OrbitApps Technologies LLP</strong> within <strong>Yaylo - Men’s Social App</strong>. All
-        payments are processed securely through <strong>Google Play Billing</strong>; we do not store your card or
-        payment details.
+        This Refund &amp; Cancellation Policy applies to all subscriptions and paid digital features offered by{' '}
+        <strong>OrbitApps Technologies LLP</strong> within <strong>Yaylo - Men’s Social App</strong> (₹1 trial
+        authorization followed by ₹990/month recurring subscription). All payments are processed securely through{' '}
+        <strong>Cashfree Payments</strong> via UPI AutoPay; we do not store your UPI PIN or bank credentials.
       </p>
     ),
   },
@@ -26,19 +26,22 @@ const sections: LegalSection[] = [
     title: 'Subscription Cancellation',
     content: (
       <>
-        <p>Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period.</p>
+        <p>
+          UPI AutoPay subscriptions renew automatically every 30 days (₹990/month after the 24-hour ₹1 trial) unless
+          cancelled before the next scheduled debit. You can cancel your UPI AutoPay mandate at any time:
+        </p>
         <ol>
-          <li>Open the Google Play Store app on your device.</li>
+          <li>Open your UPI app (Google Pay, PhonePe, Paytm, BHIM, or Amazon Pay).</li>
           <li>
-            Tap your profile icon → <strong>Payments &amp; subscriptions</strong> → <strong>Subscriptions</strong>.
+            Go to <strong>AutoPay / Mandates / Recurring Payments</strong>.
           </li>
           <li>
-            Select <strong>Yaylo</strong> and tap <strong>Cancel subscription</strong>.
+            Select the <strong>Yaylo / OrbitApps Technologies LLP</strong> mandate and tap <strong>Revoke / Cancel</strong>.
           </li>
         </ol>
         <p>
-          After cancellation, you will retain access to premium features until the end of the current billing period. Deleting
-          the app or your account does not automatically cancel a Google Play subscription.
+          You may also cancel by requesting account deletion, which attempts to cancel active AutoPay mandates with
+          Cashfree. After cancellation, paid-cycle access continues until the end of the current billing period.
         </p>
       </>
     ),
@@ -73,19 +76,11 @@ const sections: LegalSection[] = [
     title: 'How to Request a Refund',
     content: (
       <>
-        <p>You can request a refund through either of these channels:</p>
+        <p>You can request a refund by emailing us directly:</p>
         <ol>
           <li>
-            <strong>Google Play:</strong> Within 48 hours of purchase, visit{' '}
-            <a href="https://play.google.com/store/account/orderhistory" target="_blank" rel="noopener noreferrer">
-              Google Play order history
-            </a>
-            , select the Yaylo purchase, and choose <strong>Request a refund</strong>. Requests after 48 hours should be
-            sent to us directly.
-          </li>
-          <li>
             <strong>Email:</strong> Write to <EmailLink /> with the subject &quot;Refund Request&quot; and include your
-            registered email, the Google Play order ID (starts with GPA.), purchase date, and reason for the request.
+            registered Google email, Cashfree subscription or payment ID, transaction date, and reason for the request.
           </li>
         </ol>
       </>
@@ -98,7 +93,7 @@ const sections: LegalSection[] = [
       <p>
         We acknowledge refund requests within 48 hours. Approved refunds are processed within{' '}
         <strong>5–7 business days</strong>, in accordance with Indian consumer protection norms (Consumer Protection Act,
-        2019 and E-Commerce Rules, 2020). Refunds are issued to the original payment method via Google Play. Your bank or
+        2019 and E-Commerce Rules, 2020). Refunds are issued via Cashfree Payments to the original UPI payment method. Your bank or
         payment provider may take additional time to reflect the credit.
       </p>
     ),

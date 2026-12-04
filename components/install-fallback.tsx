@@ -3,8 +3,18 @@ import Link from 'next/link'
 const PLAY_STORE_BASE =
   'https://play.google.com/store/apps/details?id=com.orbitappstechnologies.yaylo_app'
 
-const ALLOWED_CAMPAIGN_KEYS = ['utm_source', 'utm_medium', 'utm_campaign'] as const
+const ALLOWED_CAMPAIGN_KEYS = [
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_content',
+  'utm_term',
+  'campaign_id',
+  'adset_id',
+  'ad_id',
+] as const
 const ALLOWED_DESTINATIONS = new Set(['home', 'premium', 'settings'])
+const META_DYNAMIC_TOKEN_RE = /^\{\{(campaign|adset|ad)\.id\}\}$/
 
 function buildPlayStoreUrl(
   destination?: string,
@@ -20,8 +30,11 @@ function buildPlayStoreUrl(
   if (searchParams) {
     for (const key of ALLOWED_CAMPAIGN_KEYS) {
       const raw = searchParams[key]
-      const val = Array.isArray(raw) ? raw[0] : raw
-      if (val && /^[a-zA-Z0-9._-]{1,64}$/.test(val)) {
+      const val = (Array.isArray(raw) ? raw[0] : raw)?.trim()
+      if (
+        val &&
+        (/^[a-zA-Z0-9._-]{1,64}$/.test(val) || META_DYNAMIC_TOKEN_RE.test(val))
+      ) {
         refParts.push(`${key}=${val}`)
       }
     }

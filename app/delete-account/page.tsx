@@ -11,16 +11,15 @@ export const metadata: Metadata = {
 }
 
 const inAppSteps = [
-  'Open the Yaylo - Men’s Social App on your Android device and sign in.',
-  'Tap the Profile tab.',
-  'Scroll down and tap “Delete Account”.',
-  'Read the confirmation notice and tap “Confirm Delete”.',
-  'You will be signed out and your account will be scheduled for permanent deletion.',
+  'Open Yaylo and go to Profile → Settings → Account → Delete Account.',
+  'Review the permanent deletion summary, including automatic cancellation of any active Cashfree UPI AutoPay subscription.',
+  'Type DELETE to confirm and tap Delete Permanently.',
+  'Your profile, profile photos, settings, notification tokens, and identity link are permanently deleted, and you are signed out immediately.',
 ]
 
 const deleted = [
   { title: 'Profile information', body: 'Name, display name, age, bio, interests, and preferences.' },
-  { title: 'Photos', body: 'All profile photos and media you uploaded.' },
+  { title: 'Photos', body: 'All private album photos, thumbnails, and photo access grants or shares.' },
   { title: 'Chats & messages', body: 'Every chat conversation and message you sent.' },
   { title: 'Location data', body: 'All stored approximate and precise location data.' },
   { title: 'Authentication record', body: 'Your Firebase Authentication (Google Sign-In) account record.' },
@@ -76,7 +75,10 @@ export default function DeleteAccountPage() {
                 </li>
               ))}
             </ol>
-            <p className="mt-5 text-xs text-muted-foreground">Path: Profile → Delete Account → Confirm</p>
+            <p className="mt-5 text-xs text-muted-foreground">
+              If your session has expired, log out and sign in again before confirming deletion. Legally required
+              billing/invoice records are retained as mandated by Indian tax law.
+            </p>
           </section>
 
           <section aria-labelledby="by-email" className="rounded-2xl border border-border bg-card/60 p-6 sm:p-8">
@@ -142,8 +144,8 @@ export default function DeleteAccountPage() {
           <div className="mt-4 flex flex-col gap-4 leading-relaxed text-muted-foreground">
             <p>
               Once a deletion request is received, all the data listed above is permanently wiped from Firebase
-              Authentication and Firebase Cloud Firestore within <strong className="text-foreground">7 days</strong>.
-              Messages you sent may disappear from other users&apos; chat views at the same time.
+              Authentication, Supabase PostgreSQL, and Supabase Storage within <strong className="text-foreground">7 days</strong>.
+              Messages and shared private photos you sent may disappear from other users&apos; chat views at the same time.
             </p>
             <p>
               We may retain minimal records only where required by Indian law (e.g., records of reported abuse,
