@@ -306,11 +306,13 @@ const sections: LegalSection[] = [
             device-level ad identifiers independently of your account settings.
           </li>
           <li>
-            <strong>Analytics &amp; Advertising Controls:</strong> In the current version of the App, the in-app Product
-            Analytics and Meta Consent settings are locked ON and cannot be toggled off inside the App (Meta advertising
-            events and Conversions API remain disabled in production). You can revoke device-level permissions (such as
-            location), reset or delete your Android Advertising ID in device settings, or permanently delete your account
-            at any time.
+            <strong>Analytics &amp; Advertising Controls:</strong> Non-sensitive Product Analytics (app health and
+            navigation telemetry) remains permanently active for service reliability.{' '}
+            <strong>Meta Advertising Authorization</strong> is <strong>off by default (opt-in only)</strong> per
+            account and can be granted or withdrawn at any time in the App&apos;s <strong>Settings</strong> screen
+            (Meta advertising events and Conversions API remain disabled in production until compliance and eligibility
+            are confirmed). You can also revoke device-level permissions (such as location), reset or delete your
+            Android Advertising ID in device settings, or permanently delete your account at any time.
           </li>
           <li>
             <strong>Profile &amp; Account Controls:</strong> You can edit your profile information directly in the App
