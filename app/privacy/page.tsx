@@ -307,12 +307,11 @@ const sections: LegalSection[] = [
           </li>
           <li>
             <strong>Analytics &amp; Advertising Controls:</strong> Non-sensitive Product Analytics (app health and
-            navigation telemetry) remains permanently active for service reliability.{' '}
-            <strong>Meta Advertising Authorization</strong> is <strong>off by default (opt-in only)</strong> per
-            account and can be granted or withdrawn at any time in the App&apos;s <strong>Settings</strong> screen
-            (Meta advertising events and Conversions API remain disabled in production until compliance and eligibility
-            are confirmed). You can also revoke device-level permissions (such as location), reset or delete your
-            Android Advertising ID in device settings, or permanently delete your account at any time.
+            navigation telemetry) and <strong>Meta Integration</strong> (eligible app-event measurement and
+            server-verified conversion reporting without profile, sexuality, or chat data) remain permanently active
+            for service reliability and ad measurement. You can revoke device-level permissions (such as location),
+            reset or delete your Android Advertising ID in device settings, exercise applicable privacy/withdrawal
+            rights via our support contact, or permanently delete your account at any time.
           </li>
           <li>
             <strong>Profile &amp; Account Controls:</strong> You can edit your profile information directly in the App

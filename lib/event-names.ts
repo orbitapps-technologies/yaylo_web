@@ -1,0 +1,35 @@
+export const EVENT_DISPLAY_NAMES: Record<string, string> = {
+  app_first_open: 'App Install',
+  app_open: 'App Open',
+  app_install_attributed: 'Install Attributed',
+  signup_completed: 'Sign Up',
+  login_completed: 'Login',
+  login_started: 'Login',
+  onboarding_started: 'Onboarding Start',
+  onboarding_completed: 'Onboarding Complete',
+  paywall_viewed: 'Paywall View',
+  paywall_dismissed: 'Paywall Close',
+  checkout_started: 'Checkout',
+  trial_payment_initiated: 'Trial Initiated',
+  trial_started: 'Trial Started',
+  subscription_started: 'Subscribe',
+  payment_success: 'Purchase',
+  subscription_renewed: 'Renewal',
+  payment_failed: 'Payment Failed',
+  subscription_cancelled: 'Subscription Cancelled',
+  subscription_expired: 'Subscription Expired',
+  refund_completed: 'Refund',
+  'App Install': 'App Install',
+  ActivateApp: 'App Open (ActivateApp)',
+  CompleteRegistration: 'Sign Up (CompleteRegistration)',
+  CompleteTutorial: 'Onboarding Complete (CompleteTutorial)',
+  ViewContent: 'Paywall View (ViewContent)',
+  InitiateCheckout: 'Checkout (InitiateCheckout)',
+  StartTrial: 'Trial Started (StartTrial)',
+  Subscribe: 'Subscribe',
+  Purchase: 'Purchase',
+}
+
+export function formatEventDisplayName(key: string): string {
+  return EVENT_DISPLAY_NAMES[key] ?? key
+}

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { AdminShell } from '@/components/admin-shell'
+import { formatEventDisplayName } from '@/lib/event-names'
 import { Activity, AlertTriangle, Clock, Eye, Lock, Radio, RefreshCw, ShieldAlert, Users } from 'lucide-react'
 
 type RealtimeSnapshot = {
@@ -398,7 +399,7 @@ export default function RealtimeAnalyticsPage() {
                 {snapshot.live_feed.map((ev) => (
                   <div key={ev.event_id} className="flex items-center justify-between border-b border-border/50 pb-1.5">
                     <div>
-                      <span className="font-semibold text-foreground">{ev.event_name}</span>
+                      <span className="font-semibold text-foreground">{formatEventDisplayName(ev.event_name)}</span>
                       <span className="ml-2 text-muted-foreground">{ev.campaign_id ? `C:${ev.campaign_id}` : 'organic'}</span>
                     </div>
                     <button
@@ -423,7 +424,7 @@ export default function RealtimeAnalyticsPage() {
               <ul className="mt-3 flex flex-col gap-1.5 text-xs">
                 {journey.map((j) => (
                   <li key={j.event_id} className="flex justify-between border-b border-border/40 pb-1">
-                    <span className="font-mono">{j.event_name}</span>
+                    <span className="font-medium">{formatEventDisplayName(j.event_name)}</span>
                     <span className="text-muted-foreground">{j.amount_paise ? `₹${j.amount_paise / 100}` : j.attribution_type}</span>
                   </li>
                 ))}

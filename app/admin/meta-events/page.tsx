@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { AlertTriangle, CheckCircle2, Clock, Lock, RefreshCw, ShieldAlert } from 'lucide-react'
 import { AdminShell } from '@/components/admin-shell'
+import { formatEventDisplayName } from '@/lib/event-names'
 
 interface MetaMonitorSummary {
   total_count: number
@@ -380,7 +381,9 @@ export default function MetaEventMonitorPage() {
               <tbody className="divide-y divide-border/50">
                 {events.map((ev) => (
                   <tr key={`${ev.source}_${ev.event_id}`}>
-                    <td className="py-2 pr-3 font-medium">{ev.event_name}</td>
+                    <td className="py-2 pr-3 font-medium">
+                      {formatEventDisplayName(ev.event_name)}
+                    </td>
                     <td className="py-2 pr-3">{ev.source}</td>
                     <td className="py-2 pr-3">{ev.status}</td>
                     <td className="py-2 pr-3">
